@@ -12,7 +12,7 @@ guidelines both reject that. Describe what SnapDev does and when it applies.
 | Official MCP Registry | `server.json` (valid against the 2025-12-11 schema) | Not published | `brew install mcp-publisher` (or the release binary), then from this repo: `mcp-publisher login github` (sign in as a member of Remotebase-AI, which owns the `io.github.Remotebase-AI/` namespace) and `mcp-publisher publish`. Raise `version` in `server.json` on each later publish. Unverified: whether org namespaces need public org membership. |
 | Cursor Marketplace | `.cursor-plugin/marketplace.json` → `plugins/snapdev-cursor` (MCP server, rule, skill, command, hook, logo) | Ready to submit | Passes Cursor's template validator (`scripts/validate-template.mjs` from github.com/cursor/plugin-template). Submit at cursor.com/marketplace/publish; steps below. Cursor reviews every plugin and every update by hand. |
 | cursor.directory | Nothing needed | Not listed | Optional free listing; submit the server URL on the site. |
-| ChatGPT / Codex directory | Nothing | Blocked | OpenAI's plugin guidelines allow commerce only for physical goods and no direct checkout links, so `buy_hours`, the checkout links and the free-hour claim would fail review. Needs a ChatGPT variant without them first. Connecting ChatGPT by URL still works. |
+| ChatGPT / Codex directory | Nothing | Ready to submit | OpenAI's plugin guidelines allow commerce only for physical goods and no direct checkout links. Since SNA-745 (on production since snapdev-backend PR #209) a ChatGPT connection gets no `buy_hours`, no checkout link and no price, so it can be submitted; see "Submitting to the OpenAI app directory" below. Connecting ChatGPT by URL works today. |
 
 
 ## Submitting to the Cursor Marketplace
@@ -37,7 +37,7 @@ Keep pricing and free-hour copy out of the listing.
 
 ## Submitting to the OpenAI app directory (ChatGPT)
 
-Needs backend SNA-745 on production first: a ChatGPT connection gets no `buy_hours`,
+Backend SNA-745 is on production (snapdev-backend PR #209): a ChatGPT connection gets no `buy_hours`,
 no checkout link and no price (OpenAI allows commerce only for physical goods). Submit
 from the OpenAI Platform Dashboard after verifying the business (Settings, General).
 Listing text may not mention pricing, subscriptions, free trials, discounts or promotions.
